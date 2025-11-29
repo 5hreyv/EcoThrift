@@ -1,0 +1,21 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* Body Background */
+body {
+  background: #f1f5f9; /* light eco-friendly background */
+  color: #0f172a; /* dark slate text */
+}
+
+/* Page Container (centers the content) */
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}

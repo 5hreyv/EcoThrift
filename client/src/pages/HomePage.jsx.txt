@@ -1,0 +1,152 @@
+import { useEffect, useState } from "react";
+import ProductCard from "../components/ProductCard";
+import { io } from "socket.io-client";
+
+const socket = io("http://localhost:5000");
+
+export default function HomePage() {
+  const [listings, setListings] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/listings")
+      .then((res) => res.json())
+      .then((data) => setListings(data))
+      .catch((err) => console.error("Error fetching listings:", err));
+
+    socket.on("new_listing", (listing) => {
+      setListings((prev) => [listing, ...prev]);
+    });
+
+    return () => socket.off("new_listing");
+  }, []);
+
+  return (
+    <div>
+      {/* Hero section */}
+      <section style={styles.heroWrap}>
+        <div className="container" style={styles.hero}>
+          <div style={styles.heroLeft}>
+            <h1 style={styles.heroTitle}>
+              Give your clothes a <span style={styles.heroHighlight}>second life.</span>
+            </h1>
+            <p style={styles.heroText}>
+              Buy and sell pre-loved fashion on EcoThrift. Save money, reduce waste,
+              and discover unique pieces from closets around you.
+            </p>
+            <div style={styles.heroButtons}>
+              <button className="btn btn-primary">Shop pre-loved</button>
+              <button className="btn btn-outline">Start selling</button>
+            </div>
+            <p className="text-muted" style={{ fontSize: 12, marginTop: 8 }}>
+              ♻ Every purchase keeps items out of landfills.
+            </p>
+          </div>
+          <div style={styles.heroRight}>
+            <div style={styles.heroCard}>
+              <span className="pill">Trending now</span>
+              <p style={{ fontSize: 14, marginTop: 10 }}>
+                Up to 70% off on sustainable fashion finds.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main content */}
+      <main className="container" style={{ marginTop: 24 }}>
+        {/* Categories row */}
+        <section style={styles.categoryRow}>
+          {["Women", "Men", "Kids", "Home", "Books", "Tech"].map((cat) => (
+            <div key={cat} style={styles.categoryChip}>
+              {cat}
+            </div>
+          ))}
+        </section>
+
+        {/* Product grid */}
+        <section style={{ marginTop: 20 }}>
+          <h2 style={styles.sectionTitle}>Fresh from the EcoThrift closet</h2>
+          {listings.length === 0 ? (
+            <p className="text-muted" style={{ marginTop: 12 }}>
+              No items yet. Be the first to list something!
+            </p>
+          ) : (
+            <div className="grid grid-3" style={{ marginTop: 16 }}>
+              {listings.map((item) => (
+                <ProductCard key={item._id} item={item} />
+              ))}
+            </div>
+          )}
+        </section>
+      </main>
+    </div>
+  );
+}
+
+const styles = {
+  heroWrap: {
+    background:
+      "radial-gradient(circle at top left, #bbf7d0, #f8fafc 45%, #e0f2fe)",
+    borderBottom: "1px solid #e2e8f0",
+  },
+  hero: {
+    display: "grid",
+    gridTemplateColumns: "minmax(0, 2fr) minmax(0, 1.2fr)",
+    gap: 28,
+    paddingTop: 28,
+    paddingBottom: 28,
+  },
+  heroLeft: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 14,
+  },
+  heroTitle: {
+    fontSize: 34,
+    lineHeight: 1.1,
+    fontWeight: 700,
+    color: "#0f172a",
+  },
+  heroHighlight: {
+    color: "#16a34a",
+  },
+  heroText: {
+    fontSize: 14,
+    color: "#475569",
+    maxWidth: 420,
+  },
+  heroButtons: {
+    display: "flex",
+    gap: 10,
+    marginTop: 4,
+  },
+  heroRight: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "flex-end",
+  },
+  heroCard: {
+    background: "white",
+    borderRadius: 18,
+    padding: 16,
+    boxShadow: "0 12px 30px rgba(15,23,42,0.12)",
+    maxWidth: 260,
+  },
+  categoryRow: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: 8,
+  },
+  categoryChip: {
+    padding: "6px 12px",
+    borderRadius: 999,
+    background: "white",
+    border: "1px solid #e2e8f0",
+    fontSize: 12,
+    color: "#111827",
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: 600,
+  },
+};

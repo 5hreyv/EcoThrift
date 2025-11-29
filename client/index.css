@@ -1,0 +1,124 @@
+:root {
+  --eco-green: #16a34a;
+  --eco-green-dark: #14532d;
+  --eco-mint: #bbf7d0;
+  --eco-bg: #f8fafc;
+  --eco-beige: #f2ebe3;
+  --eco-accent: #0ea5e9;
+  --eco-text: #111827;
+  --eco-text-muted: #64748b;
+  --radius-lg: 18px;
+  --shadow-soft: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  background: var(--eco-bg);
+  color: var(--eco-text);
+}
+
+/* Reusable layout */
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* Buttons */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s;
+}
+
+.btn-primary {
+  background: var(--eco-green);
+  color: white;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  background: var(--eco-green-dark);
+}
+
+.btn-outline {
+  background: white;
+  color: var(--eco-green-dark);
+  border: 1px solid #e2e8f0;
+}
+
+.btn-outline:hover {
+  background: #f1f5f9;
+}
+
+/* Tag / pill */
+
+.pill {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+/* Grid */
+
+.grid {
+  display: grid;
+  gap: 18px;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+/* Inputs */
+
+.input,
+textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+.input:focus,
+textarea:focus {
+  border-color: var(--eco-green);
+  outline: none;
+  box-shadow: 0 0 0 1px rgba(22, 163, 74, 0.15);
+}
+
+/* Card */
+
+.card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+/* Utility */
+
+.text-muted {
+  color: var(--eco-text-muted);
+}

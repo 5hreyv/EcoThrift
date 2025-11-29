@@ -1,0 +1,21 @@
+import axios from "axios";
+
+const API_BASE = "http://localhost:5000/api/auth";
+
+export const registerUser = (data) =>
+  axios.post(`${API_BASE}/register`, data);
+
+export const loginUser = (data) =>
+  axios.post(`${API_BASE}/login`, data);
+
+export const getMe = (token) =>
+  axios.get(`${API_BASE}/me`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+export const switchRole = (token, targetRole) =>
+  axios.patch(
+    `${API_BASE}/switch-role`,
+    { targetRole },
+    { headers: { Authorization: `Bearer ${token}` } }
+  );
